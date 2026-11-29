@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-DES Lab — Cryptography Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="shell bar">
+  <a class="brand" href="#"><span class="mark">⌁</span><span>S-DES <small>LAB</small></span></a>
+  <nav><a href="#playground">Playground</a><a href="#trace">Algorithm trace</a><a href="#about">About</a></nav>
+  <a class="btn quiet" href="#about">Educational tool</a><button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+<div class="drawer" id="drawer"><a href="#playground">Playground</a><a href="#trace">Algorithm trace</a><a href="#about">About</a></div>
+<main>
+<section class="hero shell">
+  <span class="pill"><i class="dot"></i> Cryptography playground · learning edition</span>
+  <h1>Small cipher.<br><em>Big ideas.</em></h1>
+  <p class="sub">Explore the Simplified Data Encryption Standard through an interactive encryption playground and a step-by-step algorithm trace.</p>
+  <div class="hero-cards" aria-hidden="true">
+    <div class="floating note1"><span class="label">BLOCK SIZE</span><b>8 bits</b><span class="mini">Fixed input block</span></div>
+    <div class="floating note2"><span class="label">KEY SIZE</span><b>10 bits</b><span class="mini">Two subkeys generated</span></div>
+    <div class="center-orb"><span>SDES</span><small>2 ROUNDS</small><div class="orbit">01 · 10 · 11 · 00</div></div>
+    <div class="floating note3"><span class="label">SUBKEYS</span><b>K1 + K2</b><span class="mini">Round key sequence</span></div>
+  </div>
+</section>
+<section class="trust shell"><span>LEARN THE FLOW</span><div>IP <b>→</b> ROUND 1 <b>→</b> SW <b>→</b> ROUND 2 <b>→</b> IP⁻¹</div></section>
+<section class="section shell" id="playground">
+  <div class="section-heading"><span class="eyebrow">Interactive workspace</span><h2>Encryption playground</h2><p>Enter your data and key. The engine module will supply the calculation trace.</p></div>
+  <div class="workspace">
+    <div class="panel input-panel">
+      <div class="panel-head"><div><span class="eyebrow">01 · Input</span><h3>Message & key</h3></div><span class="icon">↗</span></div>
+      <label for="mode">Input format</label><select id="mode"><option value="text">Text (ASCII)</option><option value="binary">Binary block (8-bit)</option></select>
+      <label for="message" id="message-label">Plaintext</label><textarea id="message" rows="3" placeholder="Enter plaintext…">A</textarea>
+      <label for="key">10-bit key</label><input id="key" type="text" maxlength="10" placeholder="1010000010" value="1010000010" autocomplete="off">
+      <div class="key-hint"><span class="key-dot"></span><span>Exactly 10 binary digits (0 or 1)</span></div>
+      <div class="actions"><button class="btn solid" id="encrypt">Encrypt <span>↗</span></button><button class="btn" id="decrypt">Decrypt</button><button class="btn soft" id="clear">Clear</button></div>
+      <p class="smallprint">Educational demonstration only. S-DES is not secure for real-world use.</p>
+    </div>
+    <div class="panel output-panel">
+      <div class="panel-head"><initialdiv><span class="eyebrow">02 · Result</span><h3>Output</h3></initialdiv><span class="status" id="status">Waiting for input</span></div>
+      <div class="result-box"><span class="label" id="output-label">Ciphertext</span><div class="result" id="output">—</div><button class="copy" id="copy" title="Copy result">Copy</button></div>
+      <div class="result-meta"><div><span class="label">BINARY</span><b id="binary-result">—</b></div><div><span class="label">HEX</span><b id="hex-result">—</b></div></div>
+      <div class="subkeys"><div><span class="label">SUBKEY K1</span><b id="k1">—</b></div><div><span class="label">SUBKEY K2</span><b id="k2">—</b></div></div>
+      <div class="notice" id="notice">Connect the engine module to activate the calculation and trace display.</div>
+    </div>
+  </div>
+</section>
+<section class="section shell" id="trace">
+  <div class="section-heading"><span class="eyebrow">03 · Behind the cipher</span><h2>Algorithm trace</h2><p>Stages returned by the engine are presented here. Expand a stage to inspect its details.</p></div>
+  <div class="trace-wrap"><div class="trace-header"><div><h3>Execution steps</h3><span id="trace-summary">No trace yet</span></div><button class="btn soft" id="expand">Expand all</button></div><div id="trace-list" class="trace-list"><div class="empty"><div class="empty-symbol">⌘</div><b>Your trace will appear here</b><p>Run encryption or decryption to display key generation and both rounds.</p></div></div></div>
+</section>
+<section class="section shell about" id="about"><div class="about-card"><span class="eyebrow">About this project</span><h2>Learn by watching<br>the bits move.</h2><p>This prototype visualizes S-DES for coursework. It is designed to show key generation, permutations, Feistel rounds and final output — not to protect real data.</p><div class="chips"><span>8-bit blocks</span><span>10-bit key</span><span>2 rounds</span><span>Trace-first learning</span></div></div></section>
+</main>
+<footer class="footer shell"><div><b>S-DES LAB</b><p>Educational cipher visualization</p></div><span>Built for cryptography learning · 2026</span></footer>
+<script src="js/app.js"></script>
+</body></html>
