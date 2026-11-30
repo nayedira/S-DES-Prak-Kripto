@@ -265,3 +265,4 @@ $("drawer").querySelectorAll("a").forEach(a =>
 
 updateInputUI();
 renderTrace([]);
+setNotice(IDLE);
