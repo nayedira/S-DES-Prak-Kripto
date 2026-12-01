@@ -1,63 +1,102 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S-DES Lab — Cryptography Playground</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Media interaktif Simplified Data Encryption Standard (S-DES).">
+<title>S-DES — Kriptografi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="top"><div class="shell bar">
-  <a class="brand" href="#"><span class="mark">⌁</span><span>S-DES <small>LAB</small></span></a>
-  <nav class="nav"><a href="#playground">Playground</a><a href="#trace">Algorithm trace</a><a href="#about">About</a></nav>
-  <a class="btn quiet" href="#about">Educational tool</a><button class="burger" id="burger" aria-label="Menu">☰</button>
-</div></header>
-<div class="drawer" id="drawer"><a href="#playground">Playground</a><a href="#trace">Algorithm trace</a><a href="#about">About</a></div>
-<main>
-<section class="hero shell">
-  <span class="pill"><i class="dot"></i> Cryptography playground · learning edition</span>
-  <h1>Small cipher.<br><em>Big ideas.</em></h1>
-  <p class="sub">Explore the Simplified Data Encryption Standard through an interactive encryption playground and a step-by-step algorithm trace.</p>
-  <div class="hero-cards" aria-hidden="true">
-    <div class="floating note1"><span class="label">BLOCK SIZE</span><b>8 bits</b><span class="mini">Fixed input block</span></div>
-    <div class="floating note2"><span class="label">KEY SIZE</span><b>10 bits</b><span class="mini">Two subkeys generated</span></div>
-    <div class="center-orb"><span>SDES</span><small>2 ROUNDS</small><div class="orbit">01 · 10 · 11 · 00</div></div>
-    <div class="floating note3"><span class="label">SUBKEYS</span><b>K1 + K2</b><span class="mini">Round key sequence</span></div>
+<header class="top" id="top">
+ <div class="shell bar">
+  <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>S-DES <small>METODE KRIPTOGRAFI</small></a>
+  <nav class="nav"><a href="#pengenalan">Pengenalan</a><a href="#cara-kerja">Cara kerja</a><a href="#playground">Kalkulator</a><a href="#trace">Proses</a></nav>
+  <a class="btn solid" href="#playground">Coba Kalkulator</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+ <span class="dtag">Navigasi</span><a href="#pengenalan">Pengenalan</a><a href="#cara-kerja">Cara kerja</a><a href="#playground">Kalkulator</a><a href="#trace">Proses</a><a class="btn solid" href="#playground">Mulai mencoba</a>
+</aside>
+<main id="home">
+<section class="hero sdes-hero">
+ <div class="shell hero-inner">
+  <div class="hero-copy">
+   <span class="pill"><b>PENGENALAN & KALKULATOR S-DES</b> · KRIPTOGRAFI</span>
+   <h1>Mengenal cara kerja <em>S-DES.</em></h1>
+   <p class="sub">Bagaimana sebuah pesan diubah menjadi ciphertext melalui proses enkripsi sederhana. Disertai kalkulator untuk dicoba! .</p>
+   <div class="acts"><a class="btn solid" href="#pengenalan">Kenali S-DES</a><a class="btn" href="#playground">Coba enkripsi <span aria-hidden="true">↗</span></a></div>
   </div>
-</section>
-<section class="trust shell"><span>LEARN THE FLOW</span><div>IP <b>→</b> ROUND 1 <b>→</b> SW <b>→</b> ROUND 2 <b>→</b> IP⁻¹</div></section>
-<section class="section shell" id="playground">
-  <div class="section-heading"><span class="eyebrow">Interactive workspace</span><h2>Encryption playground</h2><p>Enter your data and key. The engine module will supply the calculation trace.</p></div>
-  <div class="workspace">
-    <div class="panel input-panel">
-      <div class="panel-head"><div><span class="eyebrow">01 · Input</span><h3>Message & key</h3></div><span class="icon">↗</span></div>
-      <label for="mode">Input format</label><select id="mode"><option value="text">Text (UTF-8 / ASCII)</option><option value="hex">Hex bytes</option><option value="binary">Binary (8-bit blocks)</option></select>
-      <label for="message" id="message-label">Plaintext</label><textarea id="message" rows="3" placeholder="Enter plaintext…">A</textarea>
-      <label for="key">10-bit key</label><input id="key" type="text" maxlength="10" placeholder="1010000010" value="1010000010" autocomplete="off">
-      <div class="key-hint"><span class="key-dot"></span><span>Exactly 10 binary digits (0 or 1)</span></div>
-      <label for="cipher-mode">Block mode</label><select id="cipher-mode"><option value="ecb">ECB (each 8-bit block independent)</option><option value="cbc">CBC (chained with an IV)</option></select>
-      <div id="iv-row" hidden><label for="iv">8-bit IV</label><div class="inline-row"><input id="iv" type="text" maxlength="8" placeholder="10110010" autocomplete="off"><button class="btn soft" id="random-iv" type="button">Random</button></div></div>
-      <div class="samples"><span class="label">TEST VECTORS</span><button class="btn soft" type="button" data-vec="0">Vector 1</button><button class="btn soft" type="button" data-vec="1">Vector 2</button></div>
-      <div class="actions"><button class="btn solid" id="encrypt">Encrypt <span>↗</span></button><button class="btn" id="decrypt">Decrypt</button><button class="btn soft" id="clear">Clear</button></div>
-      <p class="smallprint">Educational demonstration only. S-DES is not secure for real-world use.</p>
-    </div>
-    <div class="panel output-panel">
-      <div class="panel-head"><initialdiv><span class="eyebrow">02 · Result</span><h3>Output</h3></div><span class="status" id="status">Waiting for input</span></div>
-      <div class="result-box"><span class="label" id="output-label">Ciphertext</span><div class="result" id="output">—</div><button class="copy" id="copy" title="Copy result">Copy</button></div>
-      <div class="result-meta"><div><span class="label">BINARY</span><b id="binary-result">—</b></div><div><span class="label">HEX</span><b id="hex-result">—</b></div></div>
-      <div class="subkeys"><div><span class="label">SUBKEY K1</span><b id="k1">—</b></div><div><span class="label">SUBKEY K2</span><b id="k2">—</b></div></div>
-      <div class="notice" id="notice">Connect the engine module to activate the calculation and trace display.</div>
-    </div>
+  <div class="sdes-visual" aria-label="Ilustrasi alur S-DES">
+   <div class="visual-top"><span>ALUR ENKRIPSI</span><span class="live-dot">* SIMULASI</span></div>
+   <div class="bit-card bit-input"><small>PLAINTEXT</small><strong>0100 0010</strong><span>8 bit data</span></div>
+   <div class="flow-arrow">↓</div>
+   <div class="process-card"><div class="process-icon">⌘</div><div><b>Proses S-DES</b><small>IP · 2 putaran Feistel · IP⁻¹</small></div><span>↗</span></div>
+   <div class="flow-arrow">↓</div>
+   <div class="bit-card bit-output"><small>CIPHERTEXT</small><strong>1010 0111</strong><span>hasil enkripsi</span></div>
+   <div class="visual-foot"><span>KUNCI 10-BIT</span><b>••••••••••</b><span>SUBKEY K1 + K2</span></div>
   </div>
+ </div>
 </section>
-<section class="section shell" id="trace">
-  <div class="section-heading"><span class="eyebrow">03 · Behind the cipher</span><h2>Algorithm trace</h2><p>Stages returned by the engine are presented here. Expand a stage to inspect its details.</p></div>
-  <div class="trace-wrap"><div class="trace-header"><div><h3>Execution steps</h3><span id="trace-summary">No trace yet</span></div><button class="btn soft" id="expand">Expand all</button></div><div id="trace-list" class="trace-list"><div class="empty"><div class="empty-symbol">⌘</div><b>Your trace will appear here</b><p>Run encryption or decryption to display key generation and both rounds.</p></div></div></div>
+<section class="pad-s intro-strip" id="pengenalan">
+ <div class="shell intro-grid">
+  <div><span class="eyebrow">PENGENALAN</span><h2 class="h2">Apa itu <em>S-DES</em>?</h2></div>
+  <div><p class="lede">Simplified Data Encryption Standard (S-DES) adalah algoritma kriptografi simetris sederhana yang digunakan untuk memahami prinsip dasar block cipher dan jaringan Feistel.</p><p class="intro-copy">S-DES bekerja pada blok data berukuran 8 bit dengan satu kunci utama 10 bit. Dari kunci tersebut, sistem membangkitkan dua subkunci, yaitu K1 dan K2, yang dipakai dalam dua putaran proses enkripsi. Pada dekripsi, urutan subkunci dibalik.</p></div>
+ </div>
+ <div class="shell fact-row">
+  <article class="fact"><span>UKURAN BLOK</span><b>8 <small>bit</small></b><p>Data diproses per blok 8 bit.</p></article>
+  <article class="fact"><span>KUNCI UTAMA</span><b>10 <small>bit</small></b><p>Masukan kunci berupa 10 bit biner.</p></article>
+  <article class="fact"><span>SUBKUNCI</span><b>K1 <small>+</small> K2</b><p>Dihasilkan melalui proses key generation.</p></article>
+  <article class="fact"><span>PUTARAN</span><b>2 <small>rounds</small></b><p>Menggunakan struktur jaringan Feistel.</p></article>
+ </div>
 </section>
-<section class="section shell about" id="about"><div class="about-card"><span class="eyebrow">About this project</span><h2>Learn by watching<br>the bits move.</h2><p>This prototype visualizes S-DES for coursework. It is designed to show key generation, permutations, Feistel rounds and final output — not to protect real data.</p><div class="chips"><span>8-bit blocks</span><span>10-bit key</span><span>2 rounds</span><span>Trace-first learning</span></div></div></section>
+<section class="pad how-section" id="cara-kerja">
+ <div class="shell center"><span class="eyebrow">KONSEP DASAR</span><h2 class="h2">Pesan jadi kode rahasia?!</h2><p class="lede">Secara garis besar, S-DES melewati tahapan berikut untuk mengubah plaintext menjadi ciphertext.</p></div>
+ <div class="shell steps-grid">
+  <article class="step-card"><span class="step-no">01</span><div class="step-symbol">⌑</div><h3>Pembangkitan kunci</h3><p>Kunci 10 bit dipermutasi dengan P10, digeser, lalu dipermutasi dengan P8 untuk menghasilkan K1 dan K2.</p><small>P10 → LS-1 → P8 → LS-2 → P8</small></article>
+  <article class="step-card"><span class="step-no">02</span><div class="step-symbol">↔</div><h3>Permutasi awal</h3><p>Delapan bit plaintext diubah urutannya menggunakan tabel Initial Permutation (IP).</p><small>PLAINTEXT → IP</small></article>
+  <article class="step-card"><span class="step-no">03</span><div class="step-symbol">⟳</div><h3>Dua putaran Feistel</h3><p>Data diproses dengan fungsi fK. Putaran pertama memakai K1, lalu bagian kiri dan kanan ditukar sebelum putaran kedua memakai K2.</p><small>fK(K1) → SW → fK(K2)</small></article>
+  <article class="step-card"><span class="step-no">04</span><div class="step-symbol">⌁</div><h3>Permutasi akhir</h3><p>Hasil putaran kedua diproses menggunakan inverse permutation untuk memperoleh ciphertext.</p><small>HASIL ROUND 2 → IP⁻¹</small></article>
+ </div>
+ <div class="shell flow-banner"><span>RINGKASAN ALUR</span><b>PLAINTEXT</b><i>→</i><b>IP</b><i>→</i><b>ROUND 1</b><i>→</i><b>SW</b><i>→</i><b>ROUND 2</b><i>→</i><b>IP⁻¹</b><i>→</i><b>CIPHERTEXT</b></div>
+</section>
+<section class="pad practice-section" id="playground">
+ <div class="shell center"><span class="eyebrow">KALKULATOR S-DES </span><h2 class="h2">kalkulatorh2><p class="lede">Masukkan pesan dan kunci, pilih operasi, lalu amati hasil transformasi bit-nya.</p></div>
+ <div class="shell workspace">
+  <div class="panel input-panel">
+   <div class="panel-head"><div><span class="eyebrow">LANGKAH 01</span><h3>Masukan pesan & kunci</h3></div><span class="icon">↗</span></div>
+   <label for="mode">Format masukan</label><select id="mode"><option value="text">Teks (UTF-8)</option><option value="hex">Heksadesimal (Hex)</option><option value="binary">Biner (blok 8-bit)</option></select>
+   <label for="message" id="message-label">Teks asli</label><textarea id="message" rows="3" placeholder="Masukkan teks yang ingin dienkripsi…">A</textarea>
+   <label for="key">Kunci utama (10 bit)</label><input id="key" type="text" maxlength="10" placeholder="1010000010" value="1010000010" autocomplete="off">
+   <div class="key-hint"><span class="key-dot"></span><span>Gunakan tepat 10 digit biner: 0 atau 1.</span></div>
+   <label for="cipher-mode">Mode blok</label><select id="cipher-mode"><option value="ecb">ECB — setiap blok diproses mandiri</option><option value="cbc">CBC — blok saling terkait</option></select>
+   <div id="iv-row" hidden><label for="iv">IV (8 bit)</label><div class="inline-row"><input id="iv" type="text" maxlength="8" placeholder="10110010" autocomplete="off"><button class="btn soft" id="random-iv" type="button">Buat IV acak</button></div></div>
+   <div class="samples"><span class="label">CONTOH UJI</span><button class="btn soft" type="button" data-vec="0">Contoh 1</button><button class="btn soft" type="button" data-vec="1">Contoh 2</button></div>
+   <div class="actions"><button class="btn solid" id="encrypt" type="button">Enkripsi <span>↗</span></button><button class="btn" id="decrypt" type="button">Dekripsi</button><button class="btn soft" id="clear" type="button">Reset</button></div>
+   <p class="smallprint">Catatan: S-DES dibuat untuk pembelajaran dan tidak aman digunakan untuk melindungi data nyata.</p>
+  </div>
+  <div class="panel output-panel">
+   <div class="panel-head"><div><span class="eyebrow">LANGKAH 02</span><h3>Hasil proses</h3></div><span class="status" id="status">Menunggu masukan</span></div>
+   <div class="result-box"><span class="label" id="output-label">Ciphertext</span><div class="result" id="output">—</div><button class="copy" id="copy" title="Salin hasil">Salin</button></div>
+   <div class="result-meta"><div><span class="label">BENTUK BINER</span><b id="binary-result">—</b></div><div><span class="label">BENTUK HEX</span><b id="hex-result">—</b></div></div>
+   <div class="subkeys"><div><span class="label">SUBKUNCI K1</span><b id="k1">—</b></div><div><span class="label">SUBKUNCI K2</span><b id="k2">—</b></div></div>
+   <div class="notice" id="notice">Pilih Enkripsi atau Dekripsi untuk melihat hasil dan tahapan prosesnya.</div>
+  </div>
+ </div>
+</section>
+<section class="pad trace-section" id="trace">
+ <div class="shell center"><span class="eyebrow">LIHAT PROSESNYA</span><h2 class="h2">Proses perhitungan setiap bit</h2><p class="lede">Buka setiap tahapan untuk memahami perubahan data, mulai dari pembangkitan kunci hingga permutasi akhir.</p></div>
+ <div class="shell trace-wrap"><div class="trace-header"><div><h3>Rincian proses algoritma</h3><span id="trace-summary">Belum ada jejak proses</span></div><button class="btn soft" id="expand" type="button">Buka semua tahapan</button></div><div id="trace-list" class="trace-list"><div class="empty"><div class="empty-symbol">⌘</div><b>Jejak proses akan tampil di sini</b><p>Jalankan enkripsi atau dekripsi untuk melihat tahapan algoritma.</p></div></div></div>
+</section>
 </main>
-<footer class="footer shell"><div><b>S-DES LAB</b><p>Educational cipher visualization</p></div><span>Built for cryptography learning · 2026</span></footer>
-<script src="js/sdes.js"></script>
-<script src="js/app.js"></script>
+<footer class="foot"><div class="shell"><div class="footbar"><p>© 2026 · S-DES — 240024 240036 240021</p><p>Desain kami terinspirasi <a href="https://templatemo.com/tm-633-celadon" target="_blank" rel="noopener">Celadon by TemplateMo</a></p></div></div></footer>
+<script src="js/sdes.js"></script><script src="js/app.js"></script>
+<script>
+document.querySelectorAll('.drawer a').forEach(a=>a.addEventListener('click',()=>document.getElementById('drawer').classList.remove('open')));
+</script>
 </body></html>

@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 
 const mode = $("mode"), msg = $("message"), key = $("key"), traceList = $("trace-list"), cmode = $("cipher-mode"), iv = $("iv");
 
-const IDLE = "Press Encrypt or Decrypt to see the result and the full step-by-step trace.";
+const IDLE = "Pilih Enkripsi atau Dekripsi untuk melihat hasil dan tahapan prosesnya.";
 let lastTrace = [];
 
 function setNotice(t, ok) {
@@ -13,8 +13,8 @@ function setNotice(t, ok) {
 function updateInputUI() {
   const m = mode.value;
 
-  $("message-label").textContent = m === "text" ? "Plaintext" : m === "hex" ? "Hex bytes" : "Binary (8-bit blocks)";
-  msg.placeholder = m === "text" ? "Enter plaintext…" : m === "hex" ? "e.g. 4A 7F 02 (plaintext to encrypt, or ciphertext to decrypt)" : "e.g. 01000010 (multiples of 8 bits)";
+  $("message-label").textContent = m === "text" ? "Teks asli" : m === "hex" ? "Byte heksadesimal" : "Biner (blok 8-bit)";
+  msg.placeholder = m === "text" ? "Masukkan teks yang ingin dienkripsi…" : m === "hex" ? "Contoh: 4A 7F 02" : "Contoh: 01000010 (kelipatan 8 bit)";
 }
 
 mode.addEventListener("change", updateInputUI);
@@ -33,35 +33,35 @@ function valid(operation) {
   const k = key.value.trim();
 
   if (!/^([01]){10}$/.test(k)) {
-    showStatus("Key must be exactly 10 bits");
+    showStatus("Kunci harus tepat 10 bit (0 dan 1)");
     return false;
   }
 
   if (!msg.value.trim()) {
-    showStatus("Input cannot be empty");
+    showStatus("Masukan tidak boleh kosong");
     return false;
   }
 
   if (mode.value === "text" && operation === "decrypt") {
-    showStatus("Use Hex or Binary");
-    setNotice("Ciphertext is raw bytes, not plain text. Switch Input format to Hex or Binary to decrypt.");
+    showStatus("Gunakan format Hex atau Biner");
+    setNotice("Ciphertext berupa data byte, bukan teks biasa. Ubah format masukan ke Hex atau Biner untuk dekripsi.");
     return false;
   }
 
   const c = msg.value.replace(/\s+/g, "");
 
   if (mode.value === "binary" && !(/^([01])+$/.test(c) && c.length % 8 === 0)) {
-    showStatus("Binary must be a multiple of 8 bits");
+    showStatus("Data biner harus berupa kelipatan 8 bit");
     return false;
   }
 
   if (mode.value === "hex" && !(/^[0-9a-fA-F]+$/.test(c) && c.length % 2 === 0)) {
-    showStatus("Hex must be whole bytes (pairs)");
+    showStatus("Format Hex harus berpasangan (2 digit per byte)");
     return false;
   }
 
   if (cmode.value === "cbc" && !/^([01]){8}$/.test(iv.value.trim())) {
-    showStatus("IV must be exactly 8 bits");
+    showStatus("IV harus tepat 8 bit");
     return false;
   }
 
@@ -88,7 +88,7 @@ function vectorNote(result, operation) {
       : v.ct === input && v.pt === out)
   );
 
-  return v ? ` ✓ Matches test vector: ${v.name}.` : "";
+  return v ? ` ✓ Sesuai dengan vektor uji: ${v.name}.` : "";
 }
 
 function render(result, operation) {
@@ -96,25 +96,25 @@ function render(result, operation) {
     throw new Error("Engine result must be an object");
   }
 
-  $("output-label").textContent = operation === "encrypt" ? "Ciphertext" : "Plaintext";
+  $("output-label").textContent = operation === "encrypt" ? "Ciphertext" : "Teks asli";
   $("output").textContent = result.output ?? "—";
   $("binary-result").textContent = result.binary ?? "—";
   $("hex-result").textContent = result.hex ?? "—";
   $("k1").textContent = result.k1 ?? "—";
   $("k2").textContent = result.k2 ?? "—";
 
-  setNotice("Calculation returned by the S-DES engine." + (result.iv ? ` IV used: ${result.iv}.` : "") + vectorNote(result, operation), true);
+  setNotice("Perhitungan berhasil dilakukan oleh mesin S-DES." + (result.iv ? ` IV yang digunakan: ${result.iv}.` : "") + vectorNote(result, operation), true);
 
   lastTrace = result.trace || [];
   renderTrace(lastTrace);
-  showStatus("Completed");
+  showStatus("Selesai");
 }
 
 function renderTrace(items) {
   if (!items.length) {
-    traceList.innerHTML = '<div class="empty"><div class="empty-symbol">⌘</div><b>Your trace will appear here</b><p>Run encryption or decryption to display key generation and both rounds.</p></div>';
-    $("trace-summary").textContent = "No trace yet";
-    $("expand").textContent = "Expand all";
+    traceList.innerHTML = '<div class="empty"><div class="empty-symbol">⌘</div><b>Jejak proses akan tampil di sini</b><p>Jalankan enkripsi atau dekripsi untuk melihat pembangkitan kunci dan kedua putaran.</p></div>';
+    $("trace-summary").textContent = "Belum ada jejak proses";
+    $("expand").textContent = "Buka semua tahapan";
     return;
   }
 
@@ -143,7 +143,7 @@ function renderTrace(items) {
     })
   );
 
-  $("expand").textContent = "Expand all";
+  $("expand").textContent = "Buka semua tahapan";
 }
 
 function escapeHtml(v) {
@@ -162,8 +162,8 @@ function run(operation) {
   const engine = window.SDES;
 
   if (!engine || typeof engine[operation] !== "function") {
-    showStatus("Engine not connected");
-    setNotice("S-DES engine not found. Make sure js/sdes.js is loaded before js/app.js.");
+    showStatus("Mesin S-DES tidak terhubung");
+    setNotice("Mesin S-DES tidak ditemukan. Pastikan file js/sdes.js dimuat sebelum js/app.js.");
     return;
   }
 
@@ -179,7 +179,7 @@ function run(operation) {
 
     render(result, operation);
   } catch (e) {
-    showStatus("Error");
+    showStatus("Terjadi kesalahan");
     setNotice(e.message || "Something went wrong");
   }
 }
@@ -200,7 +200,7 @@ $("clear").addEventListener("click", () => {
 
   lastTrace = [];
   renderTrace([]);
-  showStatus("Waiting for input");
+  showStatus("Menunggu masukan");
   setNotice(IDLE);
 });
 
@@ -218,8 +218,8 @@ document.querySelectorAll("[data-vec]").forEach(b =>
     msg.value = v.pt;
     key.value = v.key;
 
-    showStatus("Vector loaded");
-    setNotice(`${v.name}: plaintext ${v.pt} + key ${v.key} should give ciphertext ${v.ct}. Press Encrypt (or paste the ciphertext and press Decrypt).`);
+    showStatus("Contoh uji dimuat");
+    setNotice(`${v.name}: plaintext ${v.pt} + key ${v.key} akan menghasilkan ciphertext ${v.ct}. Klik Enkripsi (atau tempel ciphertext lalu klik Dekripsi).`);
   })
 );
 
@@ -230,10 +230,10 @@ $("copy").addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(v);
-    $("copy").textContent = "Copied";
-    setTimeout(() => $("copy").textContent = "Copy", 1000);
+    $("copy").textContent = "Tersalin";
+    setTimeout(() => $("copy").textContent = "Salin", 1000);
   } catch {
-    $("copy").textContent = "Copy failed";
+    $("copy").textContent = "Salin failed";
   }
 });
 
@@ -250,16 +250,16 @@ $("expand").addEventListener("click", () => {
     x.querySelector("button").lastElementChild.textContent = expand ? "−" : "＋";
   });
 
-  $("expand").textContent = expand ? "Collapse all" : "Expand all";
+  $("expand").textContent = expand ? "Tutup semua tahapan" : "Buka semua tahapan";
 });
 
 $("burger").addEventListener("click", () =>
-  $("drawer").classList.toggle("open")
+  $("drawer").classList.toggle("on")
 );
 
 $("drawer").querySelectorAll("a").forEach(a =>
   a.addEventListener("click", () =>
-    $("drawer").classList.remove("open")
+    $("drawer").classList.remove("on")
   )
 );
 
